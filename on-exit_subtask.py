@@ -39,7 +39,7 @@ if _os_timing.environ.get('TW_TIMING'):
 
 """
 Taskwarrior Subtask Hook - On-Exit
-Version: 1.2.0
+Version: 1.2.6
 Date: 2026-03-01
 
 Consumes the pending-tasks file written by on-modify_subtask.py and

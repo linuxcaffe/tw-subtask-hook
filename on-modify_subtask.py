@@ -39,7 +39,7 @@ if _os_timing.environ.get('TW_TIMING'):
 
 """
 Taskwarrior Subtask Hook - On-Modify
-Version: 1.4.0
+Version: 1.4.1
 Date: 2026-03-01
 
 Interactive prompting when a parent task is started. Marks dormant
