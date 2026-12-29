@@ -39,7 +39,7 @@ if _os_timing.environ.get('TW_TIMING'):
 
 """
 Taskwarrior Subtask Hook - On-Exit
-Version: 1.2.7
+Version: 1.2.8
 Date: 2026-03-01
 
 Consumes the pending-tasks file written by on-modify_subtask.py and
@@ -59,7 +59,7 @@ import sys
 # Reconciles state: on-modify leaves its work in these two files, whatever this command changed.
 # With neither there is nothing to do, so leave before the imports below (most of this hook's time).
 if (__name__ == '__main__' and os.environ.get('TW_DEBUG', '0') == '0'
-        and not any(os.path.exists(os.path.join(os.path.expanduser('~'), '.task', name))
+        and not any(os.path.exists(os.path.join(os.environ.get('TW_TASK_DIR') or os.path.expanduser('~/.task'), name))
                     for name in ('subtask_pending.json', 'subtask_update_pending.json'))):
     sys.exit(0)
 
@@ -129,13 +129,14 @@ else:
 # Constants
 # ============================================================================
 
-PENDING_FILE = Path.home() / '.task' / 'subtask_pending.json'
+TASK_DIR = Path(os.environ.get('TW_TASK_DIR') or Path.home() / '.task')
+PENDING_FILE = TASK_DIR / 'subtask_pending.json'
 
 # Annotation-update file: queued [P]→[C/D] rewrites from on-modify
-UPDATE_PENDING_FILE = Path.home() / '.task' / 'subtask_update_pending.json'
+UPDATE_PENDING_FILE = TASK_DIR / 'subtask_update_pending.json'
 
 # Registry of child UUIDs — lets on-modify skip Case 2 for unrelated tasks
-SUBTASK_REGISTRY = Path.home() / '.task' / 'config' / 'subtask_registry.json'
+SUBTASK_REGISTRY = TASK_DIR / 'config' / 'subtask_registry.json'
 
 
 # ============================================================================

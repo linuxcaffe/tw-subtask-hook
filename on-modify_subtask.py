@@ -173,16 +173,17 @@ INLINE_ATTR_RE = re.compile(
 INLINE_TAG_RE = re.compile(r'(?<!\S)\+(\w+)')
 
 # Pending-tasks file written by on-modify, consumed by on-exit
-PENDING_FILE = Path.home() / '.task' / 'subtask_pending.json'
+TASK_DIR = Path(os.environ.get('TW_TASK_DIR') or Path.home() / '.task')
+PENDING_FILE = TASK_DIR / 'subtask_pending.json'
 
 # Annotation-update file: queues [P]→[C/D] rewrites for on-exit
-UPDATE_PENDING_FILE = Path.home() / '.task' / 'subtask_update_pending.json'
+UPDATE_PENDING_FILE = TASK_DIR / 'subtask_update_pending.json'
 
 # Registry of child UUIDs created by this hook — used to filter Case 2
-SUBTASK_REGISTRY = Path.home() / '.task' / 'config' / 'subtask_registry.json'
+SUBTASK_REGISTRY = TASK_DIR / 'config' / 'subtask_registry.json'
 
 # Config file for subtask settings (subtask.end.alert, etc.)
-CONFIG_FILE = Path.home() / '.task' / 'config' / 'subtask.rc'
+CONFIG_FILE = TASK_DIR / 'config' / 'subtask.rc'
 
 # Any incomplete subtask annotation: dormant [ ] or active [P]
 INCOMPLETE_RE = re.compile(r'- ?\[[ P]\]')
@@ -541,8 +542,8 @@ def handle_parent_started(old_task, new_task):
         tty_fd = os.open('/dev/tty', os.O_RDWR | os.O_NOCTTY)
     except OSError as e:
         sys.stderr.write(f"[subtask] Cannot open /dev/tty: {e} — skipping subtask activation\n")
-        print(json.dumps(new_task))
-        sys.exit(1)
+        print(json.dumps(new_task))          # the start itself goes on; the subtasks stay dormant
+        sys.exit(0)
 
     def tty_write(s):
         os.write(tty_fd, s.encode())
