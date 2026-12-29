@@ -83,7 +83,7 @@ import termios
 import tty as ttymod
 import uuid as _uuid_module
 import subprocess
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 sys.dont_write_bytecode = True
@@ -440,7 +440,7 @@ def build_child_task(annotation_content, parent_task, child_uuid):
     """
     clean_desc, inline_attrs, inline_tags = parse_annotation_content(annotation_content)
 
-    now = datetime.utcnow().strftime('%Y%m%dT%H%M%SZ')
+    now = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
     task = {
         'uuid':        child_uuid,
         'description': clean_desc,
